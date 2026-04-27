@@ -9,8 +9,27 @@ import os
 import json
 from src.utils import clean_text, keyword_classifier, normalize_category, normalize_priority
 from src.config import MODELS_DIR, METRICS_PATH
+from contextlib import asynccontextmanager
 
-app = FastAPI(title="Support Ticket Intelligence API")
+models = {}
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    print("Loading models...")
+    try:
+        models["tfidf"] = joblib.load(os.path.join(MODELS_DIR, "tfidf_vectorizer.joblib"))
+        models["category"] = joblib.load(os.path.join(MODELS_DIR, "category_model.joblib"))
+        models["priority"] = joblib.load(os.path.join(MODELS_DIR, "priority_model.joblib"))
+        print("Models loaded successfully")
+    except Exception as e:
+        print(f"CRITICAL ERROR loading models: {e}")
+    yield
+    models.clear()
+
+app = FastAPI(
+    title="Support Ticket Intelligence API",
+    lifespan=lifespan
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -19,18 +38,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-models = {}
-
-@app.on_event("startup")
-async def startup_event():
-    try:
-        models["tfidf"] = joblib.load(os.path.join(MODELS_DIR, "tfidf_vectorizer.joblib"))
-        models["category"] = joblib.load(os.path.join(MODELS_DIR, "category_model.joblib"))
-        models["priority"] = joblib.load(os.path.join(MODELS_DIR, "priority_model.joblib"))
-        print("Models loaded successfully")
-    except Exception as e:
-        print(f"Error loading models: {e}")
 
 class TicketRequest(BaseModel):
     subject: str
