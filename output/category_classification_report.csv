@@ -1,0 +1,20 @@
+,precision,recall,f1-score,support
+Account access,1.0,1.0,1.0,102.0
+Battery life,1.0,1.0,1.0,108.0
+Cancellation request,1.0,1.0,1.0,97.0
+Data loss,1.0,1.0,1.0,98.0
+Delivery problem,1.0,1.0,1.0,112.0
+Display issue,1.0,1.0,1.0,96.0
+Hardware issue,1.0,1.0,1.0,110.0
+Installation support,1.0,1.0,1.0,106.0
+Network problem,1.0,1.0,1.0,108.0
+Payment issue,1.0,1.0,1.0,105.0
+Peripheral compatibility,1.0,1.0,1.0,99.0
+Product compatibility,1.0,1.0,1.0,114.0
+Product recommendation,1.0,1.0,1.0,103.0
+Product setup,1.0,1.0,1.0,106.0
+Refund request,1.0,1.0,1.0,115.0
+Software bug,1.0,1.0,1.0,115.0
+accuracy,1.0,1.0,1.0,1.0
+macro avg,1.0,1.0,1.0,1694.0
+weighted avg,1.0,1.0,1.0,1694.0

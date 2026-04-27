@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Intel AI | Premium Ticket Classification</title>
+    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="container">
+        <header id="header">
+            <h1>Support Intel AI</h1>
+            <p>Empower your helpdesk with advanced pattern recognition and priority analysis.</p>
+        </header>
+
+        <main class="main-grid">
+            <section class="card" id="input-card">
+                <div class="input-group">
+                    <label>Ticket Subject</label>
+                    <input type="text" id="subject" placeholder="e.g. System Access Denied" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label>Issue Description</label>
+                    <textarea id="description" rows="6" placeholder="Describe the problem in detail..."></textarea>
+                </div>
+                <button id="analyze-btn" type="button">
+                    <i data-lucide="zap"></i>
+                    <span>Analyze Ticket</span>
+                    <div class="loader" id="loader"></div>
+                </button>
+            </section>
+
+            <section class="card hidden" id="result-card">
+                <div class="result-display">
+                    <h2 style="font-family: 'Outfit', sans-serif; margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+                        Classification Analysis 
+                        <span id="analysis-tag" style="font-size: 0.7rem; background: var(--secondary); color: var(--bg); padding: 2px 8px; border-radius: 10px;">AI LIVE</span>
+                    </h2>
+                    <div class="result-card">
+                        <div class="metric-item" style="grid-column: span 2; background: rgba(0, 242, 254, 0.05); border-color: var(--primary);">
+                            <div class="metric-label">Issue Category</div>
+                            <div class="metric-value" id="res-category" style="font-size: 2.2rem; color: var(--primary);">---</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">Priority Level</div>
+                            <div class="metric-value" id="res-priority" style="font-size: 1.4rem;">---</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">Engine Accuracy</div>
+                            <div class="metric-value" id="res-conf" style="font-size: 1.4rem; color: var(--success);">--%</div>
+                        </div>
+                    </div>
+                    <div class="metric-item" style="grid-column: span 2; margin-top: 10px;">
+                        <div class="metric-label">Subject Context</div>
+                        <div id="res-subject" style="font-weight: 600; color: var(--text-muted); font-size: 0.9rem;">---</div>
+                    </div>
+                    <div class="metric-item" style="margin-top: 10px;">
+                        <div class="metric-label">Detection Method</div>
+                        <div id="res-method" style="font-weight: 600; color: var(--secondary);">---</div>
+                    </div>
+                    <div id="success-msg" style="color: var(--success); text-align: center; font-size: 0.9rem; margin-top: 10px;">
+                        Analysis complete. Ready for routing.
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <section class="stats-grid" id="stats-section">
+            <div class="card stat-card">
+                <div class="metric-label">Category Accuracy</div>
+                <div class="stat-value" id="cat-acc">--%</div>
+            </div>
+            <div class="card stat-card">
+                <div class="metric-label">Priority Precision</div>
+                <div class="stat-value" id="prio-acc">--%</div>
+            </div>
+            <div class="card stat-card">
+                <div class="metric-label">Deployment</div>
+                <div class="stat-value" style="font-size: 1.2rem; margin-top: 10px;">Production AI</div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js?v=6"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+,Account access,Battery life,Cancellation request,Data loss,Delivery problem,Display issue,Hardware issue,Installation support,Network problem,Payment issue,Peripheral compatibility,Product compatibility,Product recommendation,Product setup,Refund request,Software bug
+Account access,102,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Battery life,0,108,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Cancellation request,0,0,97,0,0,0,0,0,0,0,0,0,0,0,0,0
+Data loss,0,0,0,98,0,0,0,0,0,0,0,0,0,0,0,0
+Delivery problem,0,0,0,0,112,0,0,0,0,0,0,0,0,0,0,0
+Display issue,0,0,0,0,0,96,0,0,0,0,0,0,0,0,0,0
+Hardware issue,0,0,0,0,0,0,110,0,0,0,0,0,0,0,0,0
+Installation support,0,0,0,0,0,0,0,106,0,0,0,0,0,0,0,0
+Network problem,0,0,0,0,0,0,0,0,108,0,0,0,0,0,0,0
+Payment issue,0,0,0,0,0,0,0,0,0,105,0,0,0,0,0,0
+Peripheral compatibility,0,0,0,0,0,0,0,0,0,0,99,0,0,0,0,0
+Product compatibility,0,0,0,0,0,0,0,0,0,0,0,114,0,0,0,0
+Product recommendation,0,0,0,0,0,0,0,0,0,0,0,0,103,0,0,0
+Product setup,0,0,0,0,0,0,0,0,0,0,0,0,0,106,0,0
+Refund request,0,0,0,0,0,0,0,0,0,0,0,0,0,0,115,0
+Software bug,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,115
